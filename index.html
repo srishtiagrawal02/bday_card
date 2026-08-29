@@ -160,16 +160,13 @@
       box-shadow: 0 2px 0 var(--dark-red);
     }
 
-    /* ========================================================
-       PERFECT BLEND FOR iOS / SAFARI / IPHONE 16 PRO
-       ======================================================== */
+    /* GIF Wrapper & Blending */
     .gif-wrapper {
       display: inline-block;
       position: relative;
       background: #ffffff;
       mix-blend-mode: multiply;
       -webkit-mix-blend-mode: multiply;
-      isolation: auto;
     }
 
     .bubu-gif {
@@ -180,19 +177,15 @@
       display: block;
       margin: 0 auto;
       background: transparent;
-      
-      /* Force iOS Safari hardware compositing */
       -webkit-transform: translate3d(0, 0, 0);
       transform: translate3d(0, 0, 0);
       mix-blend-mode: multiply;
       -webkit-mix-blend-mode: multiply;
-      
-      /* Eliminates greyish off-white shades */
       filter: contrast(1.2) brightness(1.05);
       -webkit-filter: contrast(1.2) brightness(1.05);
     }
 
-    /* Animations applied only on outer wrapper to prevent Safari glitch */
+    /* Animations */
     .wiggle {
       animation: wiggle 0.7s infinite alternate ease-in-out;
     }
@@ -287,6 +280,7 @@
       object-fit: cover;
       border-radius: 4px;
       display: block;
+      background: #f0f0f0;
     }
 
     .clip-icon {
@@ -360,6 +354,7 @@
       object-fit: cover;
       display: block;
       border-radius: 2px;
+      background: #f0f0f0;
     }
 
     .pin {
@@ -533,7 +528,7 @@
           </div>
           <div class="polaroid-frame">
             <span class="clip-icon">📎</span>
-            <img class="jpeg-photo" src="images/bubu4.jpeg" alt="Bubu 4 Photo" />
+            <img class="jpeg-photo" src="images/bubu4.jpeg" onerror="this.onerror=null; this.src='images/bubu4.jpg';" alt="Photo 4" />
             <p style="font-family: 'Caveat'; text-align: center; margin-top: 4px; font-size: 16px; color: #333;">My Forever Crush ✨</p>
           </div>
         </div>
@@ -564,15 +559,15 @@
         <div class="garland">
           <div class="garland-photo" style="transform: rotate(-3deg);">
             <span class="pin">📌</span>
-            <img class="jpeg-photo" src="images/bubu5.jpeg" alt="Memory 1" />
+            <img class="jpeg-photo" src="images/bubu5.jpeg" onerror="this.onerror=null; this.src='images/bubu5.jpg';" alt="Memory 1" />
           </div>
           <div class="garland-photo" style="transform: rotate(3deg);">
             <span class="pin">📌</span>
-            <img class="jpeg-photo" src="images/bubu6.jpeg" alt="Memory 2" />
+            <img class="jpeg-photo" src="images/bubu6.jpeg" onerror="this.onerror=null; this.src='images/bubu6.jpg';" alt="Memory 2" />
           </div>
           <div class="garland-photo" style="transform: rotate(-2deg);">
             <span class="pin">📌</span>
-            <img class="jpeg-photo" src="images/bubu7.jpeg" alt="Memory 3" />
+            <img class="jpeg-photo" src="images/bubu7.jpeg" onerror="this.onerror=null; this.src='images/bubu7.jpg';" alt="Memory 3" />
           </div>
         </div>
 
