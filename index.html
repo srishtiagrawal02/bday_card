@@ -1,686 +1,747 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday My Love! ❤️</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --primary-red: #c92a2a;
-      --dark-red: #861818;
-      --card-bg: #ffffff;
-      --shadow-color: rgba(184, 40, 40, 0.2);
-    }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday My Love! ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Fredoka:wght@500;600;700&family=Shrikhand&display=swap"
+        rel="stylesheet">
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    <style>
+        :root {
+            --primary-red: #c92a2a;
+            --dark-red: #861818;
+            --card-bg: #ffffff;
+            /* Pure white to match gif backgrounds */
+            --shadow-color: rgba(184, 40, 40, 0.2);
+        }
 
-    body {
-      min-height: 100vh;
-      background: #ffe3e3;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-family: 'Fredoka', cursive, sans-serif;
-      padding: 12px;
-      overflow-x: hidden;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-    /* Red Gingham Card Outer Frame */
-    .card-outer-wrapper {
-      width: 100%;
-      max-width: 620px;
-      min-height: 480px;
-      padding: 14px;
-      border-radius: 26px;
-      box-shadow: 0 15px 35px var(--shadow-color);
-      
-      background-color: #ffffff;
-      background-image: 
-        linear-gradient(45deg, #ff8c8c 25%, transparent 25%), 
-        linear-gradient(-45deg, #ff8c8c 25%, transparent 25%), 
-        linear-gradient(45deg, transparent 75%, #ff8c8c 75%), 
-        linear-gradient(-45deg, transparent 75%, #ff8c8c 75%);
-      background-size: 18px 18px;
-      background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
-      position: relative;
-    }
+        body {
+            min-height: 100vh;
+            background: #ffe3e3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Fredoka', cursive, sans-serif;
+            padding: 12px;
+            overflow-x: hidden;
+        }
 
-    /* Inner Screen Area */
-    .card-inner-screen {
-      width: 100%;
-      height: 100%;
-      min-height: 450px;
-      background-color: #ffffff !important;
-      border: 3px solid var(--primary-red);
-      border-radius: 18px;
-      padding: 20px 16px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
+        /* Red Gingham Card Outer Frame */
+        .card-outer-wrapper {
+            width: 100%;
+            max-width: 620px;
+            min-height: 480px;
+            padding: 14px;
+            border-radius: 26px;
+            box-shadow: 0 15px 35px var(--shadow-color);
 
-    /* Slide System */
-    .slide {
-      display: none;
-      width: 100%;
-      height: 100%;
-      min-height: 410px;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      opacity: 0;
-      transform: scale(0.96);
-      transition: all 0.25s ease-in-out;
-      background-color: #ffffff;
-    }
+            background-color: #ffffff;
+            background-image:
+                linear-gradient(45deg, #ff8c8c 25%, transparent 25%),
+                linear-gradient(-45deg, #ff8c8c 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #ff8c8c 75%),
+                linear-gradient(-45deg, transparent 75%, #ff8c8c 75%);
+            background-size: 18px 18px;
+            background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
+            position: relative;
+        }
 
-    .slide.active {
-      display: flex;
-      opacity: 1;
-      transform: scale(1);
-    }
+        /* Inner Screen Area */
+        .card-inner-screen {
+            width: 100%;
+            height: 100%;
+            min-height: 450px;
+            background: var(--card-bg);
+            border: 3px solid var(--primary-red);
+            border-radius: 18px;
+            padding: 20px 16px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
 
-    /* Typography */
-    .curved-title {
-      font-family: 'Fredoka', cursive;
-      color: var(--primary-red);
-      font-size: clamp(20px, 4.2vw, 30px);
-      font-weight: 700;
-      line-height: 1.25;
-      text-shadow: 1px 1px 0px #ffcccc;
-      letter-spacing: 0.5px;
-    }
+        /* Slide System */
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            min-height: 410px;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0;
+            transform: scale(0.96);
+            transition: all 0.25s ease-in-out;
+            isolation: isolate;
+            /* Crucial for background blend-mode */
+        }
 
-    .sub-title {
-      font-size: clamp(15px, 3.2vw, 19px);
-      color: var(--primary-red);
-      font-weight: 600;
-      margin-top: 6px;
-      margin-bottom: 6px;
-    }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
 
-    /* Buttons */
-    .button-group {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-top: 8px;
-      z-index: 2;
-    }
+        /* Typography */
+        .curved-title {
+            font-family: 'Fredoka', cursive;
+            color: var(--primary-red);
+            font-size: clamp(20px, 4.2vw, 30px);
+            font-weight: 700;
+            line-height: 1.25;
+            text-shadow: 1px 1px 0px #ffcccc;
+            letter-spacing: 0.5px;
+        }
 
-    .retro-btn {
-      font-family: 'Fredoka', cursive;
-      font-size: clamp(14px, 2.8vw, 18px);
-      font-weight: 700;
-      background: var(--primary-red);
-      color: #ffffff;
-      border: 2px solid #ffffff;
-      outline: 2px solid var(--primary-red);
-      padding: 7px 20px;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 3px 0 var(--dark-red);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.1s, box-shadow 0.1s;
-      user-select: none;
-    }
+        .sub-title {
+            font-size: clamp(15px, 3.2vw, 19px);
+            color: var(--primary-red);
+            font-weight: 600;
+            margin-top: 6px;
+            margin-bottom: 6px;
+        }
 
-    .retro-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 5px 0 var(--dark-red);
-    }
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 8px;
+            z-index: 2;
+        }
 
-    .retro-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 var(--dark-red);
-    }
+        .retro-btn {
+            font-family: 'Fredoka', cursive;
+            font-size: clamp(14px, 2.8vw, 18px);
+            font-weight: 700;
+            background: var(--primary-red);
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            outline: 2px solid var(--primary-red);
+            padding: 7px 20px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--dark-red);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.1s, box-shadow 0.1s;
+            user-select: none;
+        }
 
-    .nav-btn-alt {
-      background: #ffffff;
-      color: var(--primary-red);
-      outline: 2px solid var(--primary-red);
-      border: 2px solid #ffffff;
-      font-size: 13px;
-      padding: 5px 14px;
-      box-shadow: 0 2px 0 var(--dark-red);
-    }
+        .retro-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 var(--dark-red);
+        }
 
-    /* GIF Blending for Transparent Look */
-    .bubu-gif {
-      max-height: 140px;
-      max-width: 160px;
-      object-fit: contain;
-      user-select: none;
-      display: block;
-      margin: 0 auto;
-      
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
-      mix-blend-mode: multiply;
-      -webkit-mix-blend-mode: multiply;
-      filter: brightness(1.05) contrast(1.15);
-      -webkit-filter: brightness(1.05) contrast(1.15);
-    }
+        .retro-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--dark-red);
+        }
 
-    /* Animations */
-    .wiggle {
-      animation: wiggle 0.7s infinite alternate ease-in-out;
-    }
+        /* Bottom Secondary Nav Button (Gifts Menu) */
+        .nav-btn-alt {
+            background: #ffffff;
+            color: var(--primary-red);
+            outline: 2px solid var(--primary-red);
+            border: 2px solid #ffffff;
+            font-size: 13px;
+            padding: 5px 14px;
+            box-shadow: 0 2px 0 var(--dark-red);
+        }
 
-    .bounce {
-      animation: bounce 0.6s infinite alternate cubic-bezier(0.5, 0.05, 1, 0.5);
-    }
+        /* Seamless GIF Blending */
+        .bubu-gif {
+            max-height: 140px;
+            max-width: 160px;
+            object-fit: contain;
+            user-select: none;
+            display: block;
+            margin: 0 auto;
 
-    .tantrum-shake {
-      animation: rage 0.12s infinite ease-in-out;
-    }
+            /* Blends white/off-white background completely into the card */
+            background: transparent;
+            mix-blend-mode: multiply;
+            filter: contrast(1.1) brightness(1.02);
+        }
 
-    @keyframes wiggle {
-      0% { transform: rotate(-8deg) scale(0.98); }
-      100% { transform: rotate(8deg) scale(1.04); }
-    }
+        /* Animations */
+        .wiggle {
+            animation: wiggle 0.7s infinite alternate ease-in-out;
+        }
 
-    @keyframes bounce {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-10px); }
-    }
+        .bounce {
+            animation: bounce 0.6s infinite alternate cubic-bezier(0.5, 0.05, 1, 0.5);
+        }
 
-    @keyframes rage {
-      0% { transform: translate(3px, 1px) rotate(0deg); }
-      50% { transform: translate(-3px, -2px) rotate(-4deg); }
-      100% { transform: translate(2px, 3px) rotate(4deg); }
-    }
+        .tantrum-shake {
+            animation: rage 0.12s infinite ease-in-out;
+        }
 
-    /* Gift Hub Grid */
-    .gift-grid {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      align-items: center;
-      margin: 12px 0;
-      flex-wrap: wrap;
-    }
+        @keyframes wiggle {
+            0% {
+                transform: rotate(-8deg) scale(0.98);
+            }
 
-    .gift-box {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: transform 0.2s;
-    }
+            100% {
+                transform: rotate(8deg) scale(1.04);
+            }
+        }
 
-    .gift-box:hover {
-      transform: scale(1.1) translateY(-4px);
-    }
+        @keyframes bounce {
+            0% {
+                transform: translateY(0);
+            }
 
-    .gift-box span.gift-emoji {
-      font-size: clamp(42px, 8vw, 56px);
-      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
-    }
+            100% {
+                transform: translateY(-10px);
+            }
+        }
 
-    .gift-box span.gift-tag {
-      font-size: 12px;
-      background: var(--primary-red);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 10px;
-      margin-top: 3px;
-      font-weight: 600;
-    }
+        @keyframes rage {
+            0% {
+                transform: translate(3px, 1px) rotate(0deg);
+            }
 
-    /* Gift 1: Romantic Layout with JPEG Polaroid */
-    .romantic-layout {
-      display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      width: 100%;
-      align-items: center;
-      text-align: left;
-      gap: 10px;
-      margin: auto 0;
-    }
+            50% {
+                transform: translate(-3px, -2px) rotate(-4deg);
+            }
 
-    .polaroid-frame {
-      background: #ffffff;
-      padding: 8px 8px 16px 8px;
-      border: 2px solid #e0e0e0;
-      border-radius: 6px;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.12);
-      transform: rotate(-2deg);
-      position: relative;
-      max-width: 160px;
-      margin: auto;
-    }
+            100% {
+                transform: translate(2px, 3px) rotate(4deg);
+            }
+        }
 
-    .polaroid-frame img.jpeg-photo {
-      width: 100%;
-      aspect-ratio: 1/1;
-      object-fit: cover;
-      border-radius: 4px;
-      display: block;
-    }
+        /* Gift Boxes Hub */
+        .gift-grid {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            align-items: center;
+            margin: 12px 0;
+            flex-wrap: wrap;
+        }
 
-    .clip-icon {
-      position: absolute;
-      top: -10px;
-      right: 12px;
-      font-size: 20px;
-    }
+        .gift-box {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.2s;
+        }
 
-    /* Gift 2: Certificate */
-    .certificate-box {
-      border: 2px dashed var(--primary-red);
-      background: #ffffff;
-      padding: 14px;
-      border-radius: 14px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 8px;
-      margin: auto 0;
-    }
+        .gift-box:hover {
+            transform: scale(1.1) translateY(-4px);
+        }
 
-    .award-heading {
-      font-family: 'Shrikhand', cursive;
-      color: var(--primary-red);
-      font-size: clamp(18px, 3.8vw, 24px);
-    }
+        .gift-box span.gift-emoji {
+            font-size: clamp(42px, 8vw, 56px);
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.12));
+        }
 
-    .award-recipient {
-      font-family: 'Caveat', cursive;
-      font-size: clamp(26px, 5.5vw, 36px);
-      color: #2b2b2b;
-      border-bottom: 2px solid #333;
-      padding: 0 20px;
-      line-height: 1;
-    }
+        .gift-box span.gift-tag {
+            font-size: 12px;
+            background: var(--primary-red);
+            color: #fff;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-top: 3px;
+            font-weight: 600;
+        }
 
-    .award-body {
-      font-size: clamp(12px, 2.2vw, 14px);
-      color: #555;
-      max-width: 95%;
-      line-height: 1.35;
-    }
+        /* Gift 1: Romantic Layout */
+        .romantic-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            width: 100%;
+            align-items: center;
+            text-align: left;
+            gap: 10px;
+            margin: auto 0;
+        }
 
-    /* Gift 3: Memories Garland (JPEGs) */
-    .garland {
-      display: flex;
-      justify-content: space-around;
-      width: 100%;
-      border-top: 3px dashed var(--primary-red);
-      padding-top: 14px;
-      margin: auto 0;
-      position: relative;
-    }
+        .polaroid-frame {
+            background: #fff;
+            padding: 8px 8px 16px 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+            transform: rotate(-2deg);
+            position: relative;
+            max-width: 160px;
+            margin: auto;
+        }
 
-    .garland-photo {
-      background: #ffffff;
-      padding: 5px 5px 12px 5px;
-      border: 2px solid #eee;
-      border-radius: 4px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-      width: 29%;
-      position: relative;
-    }
+        .polaroid-frame img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 4px;
+            display: block;
+        }
 
-    .garland-photo img.jpeg-photo {
-      width: 100%;
-      aspect-ratio: 1/1;
-      object-fit: cover;
-      display: block;
-      border-radius: 2px;
-    }
+        .clip-icon {
+            position: absolute;
+            top: -10px;
+            right: 12px;
+            font-size: 20px;
+        }
 
-    .pin {
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 15px;
-    }
+        /* Gift 2: Certificate Slide */
+        .certificate-box {
+            border: 2px dashed var(--primary-red);
+            background: #ffffff;
+            padding: 14px;
+            border-radius: 14px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin: auto 0;
+        }
 
-    /* Anatomy Diagram */
-    .anatomy-diagram {
-      position: relative;
-      width: 100%;
-      max-width: 380px;
-      height: 200px;
-      margin: auto 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+        .award-heading {
+            font-family: 'Shrikhand', cursive;
+            color: var(--primary-red);
+            font-size: clamp(18px, 3.8vw, 24px);
+        }
 
-    .label-bubble {
-      position: absolute;
-      font-size: clamp(10.5px, 2.2vw, 12.5px);
-      font-weight: 700;
-      color: #333;
-      background: rgba(255, 255, 255, 0.95);
-      padding: 3px 7px;
-      border-radius: 10px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      white-space: nowrap;
-      border: 1px solid #ffd6d6;
-    }
+        .award-recipient {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(26px, 5.5vw, 36px);
+            color: #2b2b2b;
+            border-bottom: 2px solid #333;
+            padding: 0 20px;
+            line-height: 1;
+        }
 
-    .label-bubble::after {
-      content: ' ➔';
-      color: var(--primary-red);
-      font-size: 10px;
-    }
+        .award-body {
+            font-size: clamp(12px, 2.2vw, 14px);
+            color: #555;
+            max-width: 95%;
+            line-height: 1.35;
+        }
 
-    .pos-1 { top: 4px; left: 0px; }
-    .pos-2 { top: 2px; right: 0px; }
-    .pos-3 { top: 68px; left: -10px; }
-    .pos-4 { top: 72px; right: -10px; }
-    .pos-5 { bottom: 8px; left: 0px; }
-    .pos-6 { bottom: 6px; right: 0px; }
+        /* Gift 3: Memories Garland */
+        .garland {
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            border-top: 3px dashed var(--primary-red);
+            padding-top: 14px;
+            margin: auto 0;
+            position: relative;
+        }
 
-    .slide-footer-nav {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      z-index: 5;
-    }
+        .garland-photo {
+            background: #ffffff;
+            padding: 5px 5px 12px 5px;
+            border: 2px solid #eee;
+            border-radius: 4px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            width: 29%;
+            position: relative;
+        }
 
-    /* Mobile View Responsive Breakpoints */
-    @media (max-width: 520px) {
-      .card-outer-wrapper {
-        padding: 10px;
-        min-height: 520px;
-      }
-      .card-inner-screen {
-        padding: 16px 12px;
-        min-height: 490px;
-      }
-      .slide {
-        min-height: 460px;
-      }
-      .romantic-layout {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 12px;
-      }
-      .polaroid-frame {
-        max-width: 130px;
-      }
-      .anatomy-diagram {
-        max-width: 320px;
-        height: 190px;
-      }
-      .bubu-gif {
-        max-height: 120px;
-        max-width: 140px;
-      }
-    }
+        .garland-photo img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            display: block;
+        }
 
-    #confettiCanvas {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 99;
-    }
-  </style>
+        .pin {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 15px;
+        }
+
+        /* Anatomy / "YOU ARE MY" Diagram */
+        .anatomy-diagram {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            height: 200px;
+            margin: auto 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .label-bubble {
+            position: absolute;
+            font-size: clamp(10.5px, 2.2vw, 12.5px);
+            font-weight: 700;
+            color: #333;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 3px 7px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            white-space: nowrap;
+            border: 1px solid #ffd6d6;
+        }
+
+        .label-bubble::after {
+            content: ' ➔';
+            color: var(--primary-red);
+            font-size: 10px;
+        }
+
+        .pos-1 {
+            top: 4px;
+            left: 0px;
+        }
+
+        .pos-2 {
+            top: 2px;
+            right: 0px;
+        }
+
+        .pos-3 {
+            top: 68px;
+            left: -10px;
+        }
+
+        .pos-4 {
+            top: 72px;
+            right: -10px;
+        }
+
+        .pos-5 {
+            bottom: 8px;
+            left: 0px;
+        }
+
+        .pos-6 {
+            bottom: 6px;
+            right: 0px;
+        }
+
+        /* Clean Footer Nav Area inside each gift slide */
+        .slide-footer-nav {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            z-index: 5;
+        }
+
+        /* Mobile Responsive Optimizations */
+        @media (max-width: 520px) {
+            .card-outer-wrapper {
+                padding: 10px;
+                min-height: 520px;
+            }
+
+            .card-inner-screen {
+                padding: 16px 12px;
+                min-height: 490px;
+            }
+
+            .slide {
+                min-height: 460px;
+            }
+
+            .romantic-layout {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 12px;
+            }
+
+            .polaroid-frame {
+                max-width: 130px;
+            }
+
+            .anatomy-diagram {
+                max-width: 320px;
+                height: 190px;
+            }
+
+            .bubu-gif {
+                max-height: 120px;
+                max-width: 140px;
+            }
+        }
+
+        #confettiCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+    </style>
 </head>
+
 <body>
 
-  <div class="card-outer-wrapper">
-    <div class="card-inner-screen">
-      <canvas id="confettiCanvas"></canvas>
+    <div class="card-outer-wrapper">
+        <div class="card-inner-screen">
+            <canvas id="confettiCanvas"></canvas>
 
-      <div class="slide active" id="slide1">
-        <h1 class="curved-title">Hey My Love,<br>I made something for you 💌</h1>
-        <div class="wiggle">
-          <img class="bubu-gif" src="images/bubu1.gif" alt="Bubu 1" />
-        </div>
-        <p class="sub-title">Do you wanna see your birthday surprise?</p>
-        <div class="button-group">
-          <button class="retro-btn" onclick="nextSlide('slide2')">YES 💖</button>
-          <button class="retro-btn" onclick="nextSlide('slideReject')">NO 🙅‍♂️</button>
-        </div>
-      </div>
+            <div class="slide active" id="slide1">
+                <h1 class="curved-title">Hey My Love,<br>I made something for you 💌</h1>
+                <div class="wiggle">
+                    <img class="bubu-gif" src="images/bubu1.gif" alt="Bubu 1" />
+                </div>
+                <p class="sub-title">Do you wanna see your birthday surprise?</p>
+                <div class="button-group">
+                    <button class="retro-btn" onclick="nextSlide('slide2')">YES 💖</button>
+                    <button class="retro-btn" onclick="nextSlide('slideReject')">NO 🙅‍♂️</button>
+                </div>
+            </div>
 
-      <div class="slide" id="slideReject">
-        <h1 class="curved-title" style="color: #990000;">HOW DARE YOU, MY LOVE!? 😡🔥</h1>
-        <div class="tantrum-shake">
-          <img class="bubu-gif" src="images/bubu2.gif" alt="Bubu 2" />
-        </div>
-        <p class="sub-title">Saying 'NO' to your favorite girl is strictly forbidden!</p>
-        <div class="button-group">
-          <button class="retro-btn" onclick="nextSlide('slide1')">TRY AGAIN (Click Yes) 🥺</button>
-        </div>
-      </div>
+            <div class="slide" id="slideReject">
+                <h1 class="curved-title" style="color: #990000;">HOW DARE YOU, MY LOVE!? 😡🔥</h1>
+                <div class="tantrum-shake">
+                    <img class="bubu-gif" src="images/bubu2.gif" alt="Bubu 2" />
+                </div>
+                <p class="sub-title">Saying 'NO' to your favorite girl is strictly forbidden!</p>
+                <div class="button-group">
+                    <button class="retro-btn" onclick="nextSlide('slide1')">TRY AGAIN (Click Yes) 🥺</button>
+                </div>
+            </div>
 
-      <div class="slide" id="slide2">
-        <h1 class="curved-title">Are you really excited, My Love? 👀</h1>
-        <div class="bounce">
-          <img class="bubu-gif" src="images/bubu3.gif" alt="Bubu 3" />
+            <div class="slide" id="slide2">
+                <h1 class="curved-title">Are you really excited, My Love? 👀</h1>
+                <div class="bounce">
+                    <img class="bubu-gif" src="images/bubu3.gif" alt="Bubu 3" />
+                </div>
+                <p class="sub-title">Choose your answer:</p>
+                <div class="button-group">
+                    <button class="retro-btn" onclick="startSurprise('slide3')">YES! 😍</button>
+                    <button class="retro-btn" onclick="startSurprise('slide3')">ALWAYS YES 💯</button>
+                </div>
+            </div>
+
+            <div class="slide" id="slide3">
+                <h1 class="curved-title">Three Surprises for My Whole Heart 🎁</h1>
+
+                <div class="gift-grid">
+                    <div class="gift-box bounce" style="animation-delay: 0s;" onclick="openGift('slide4')">
+                        <span class="gift-emoji">🎁</span>
+                        <span class="gift-tag">Gift 1</span>
+                    </div>
+                    <div class="gift-box bounce" style="animation-delay: 0.2s;" onclick="openGift('slide5')">
+                        <span class="gift-emoji">🏆</span>
+                        <span class="gift-tag">Gift 2</span>
+                    </div>
+                    <div class="gift-box bounce" style="animation-delay: 0.4s;" onclick="openGift('slide6')">
+                        <span class="gift-emoji">📸</span>
+                        <span class="gift-tag">Gift 3</span>
+                    </div>
+                </div>
+
+                <p class="sub-title" style="font-size: 15px;">👇 CLICK ON A GIFT TO UNWRAP 👇</p>
+            </div>
+
+            <div class="slide" id="slide4">
+                <h2 class="curved-title" style="font-size: 20px;">SURPRISE #1 🎉❤️</h2>
+                <div class="romantic-layout">
+                    <div>
+                        <h3 style="color: var(--primary-red); font-size: 18px; margin-bottom: 4px;">Happy Birthday Love!
+                        </h3>
+                        <p style="color: #444; font-size: 13px; line-height: 1.35;">
+                            To the person who makes every ordinary day feel like magic, holds my hand through
+                            everything, and makes my heart smile!
+                        </p>
+                    </div>
+                    <div class="polaroid-frame">
+                        <span class="clip-icon">📎</span>
+                        <img class="bubu-gif" src="images/bubu4.jpeg" alt="Bubu 4" />
+                        <p
+                            style="font-family: 'Caveat'; text-align: center; margin-top: 4px; font-size: 16px; color: #333;">
+                            My Forever Crush ✨</p>
+                    </div>
+                </div>
+                <div class="slide-footer-nav">
+                    <button class="retro-btn" onclick="openGift('slide5')">Next Gift ➔</button>
+                    <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
+                </div>
+            </div>
+
+            <div class="slide" id="slide5">
+                <div class="certificate-box">
+                    <h2 class="award-heading">🥇 BEST PARTNER AWARD 🥇</h2>
+                    <p style="font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 1px;">This
+                        certified award is presented to:</p>
+                    <div class="award-recipient">My Love</div>
+                    <p class="award-body">
+                        For giving the warmest hugs, handling all my mood swings with patience, making me laugh
+                        endlessly, and loving me completely!
+                    </p>
+                </div>
+                <div class="slide-footer-nav">
+                    <button class="retro-btn" onclick="openGift('slide6')">Gift 3: Memories ➔</button>
+                    <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
+                </div>
+            </div>
+
+            <div class="slide" id="slide6">
+                <h2 class="curved-title" style="font-size: 20px; letter-spacing: 1px;">✨ OUR PRECIOUS MOMENTS ✨</h2>
+
+                <div class="garland">
+                    <div class="garland-photo" style="transform: rotate(-3deg);">
+                        <span class="pin">📌</span>
+                        <img class="bubu-gif" src="images/bubu5.JPEG" alt="Bubu 5" />
+                    </div>
+                    <div class="garland-photo" style="transform: rotate(3deg);">
+                        <span class="pin">📌</span>
+                        <img class="bubu-gif" src="images/bubu6.JPEG" alt="Bubu 6" />
+                    </div>
+                    <div class="garland-photo" style="transform: rotate(-2deg);">
+                        <span class="pin">📌</span>
+                        <img class="bubu-gif" src="images/bubu7.JPEG" alt="Bubu 7" />
+                    </div>
+                </div>
+
+                <div class="slide-footer-nav">
+                    <button class="retro-btn" onclick="nextSlide('slide7')">What You Are To Me 😂 ➔</button>
+                    <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
+                </div>
+            </div>
+
+            <div class="slide" id="slide7">
+                <h2 class="curved-title" style="font-size: 20px;">MY LOVE, TO ME YOU ARE... 👇</h2>
+
+                <div class="anatomy-diagram">
+                    <span class="label-bubble pos-1">🧠 My 24/7 Guide</span>
+                    <span class="label-bubble pos-2">🚗 Favorite Ride Partner</span>
+                    <span class="label-bubble pos-3">🍟 Late Night Food Partner</span>
+                    <span class="label-bubble pos-4">🛡️ My Safest Comfort Zone</span>
+                    <span class="label-bubble pos-5">🛋️ Comfiest Pillow</span>
+                    <span class="label-bubble pos-6">❤️ My Soulmate Forever</span>
+
+                    <img class="bubu-gif wiggle" src="images/bubu8.gif" alt="Bubu 8" style="max-height: 110px;" />
+                </div>
+
+                <div class="slide-footer-nav">
+                    <button class="retro-btn" onclick="nextSlide('slide8')">A Letter For You 💌</button>
+                    <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
+                </div>
+            </div>
+
+            <div class="slide" id="slide8">
+                <h2 class="curved-title" style="font-size: 20px;">To My One & Only 💖</h2>
+
+                <p
+                    style="font-size: 13px; color: #444; line-height: 1.4; margin: 6px 8px; background: #fff8f8; padding: 10px; border-radius: 12px; border: 1px solid #ffd6d6;">
+                    Thank you for making my life so sweet, peaceful, and endlessly happy.
+                    No matter where life takes us, my favorite place will always be right next to you.
+                    Happy Birthday, my love! May all your biggest dreams come true today and always! 🎂✨
+                </p>
+
+                <div style="display: flex; gap: 12px; align-items: center; justify-content: center;">
+                    <span style="font-size: 28px;" class="bounce">💐</span>
+                    <img class="bubu-gif wiggle" src="images/bubu9.gif" alt="Bubu 9" style="max-height: 75px;" />
+                    <span style="font-size: 28px;" class="bounce">🎂</span>
+                </div>
+
+                <div class="slide-footer-nav">
+                    <button class="retro-btn" onclick="nextSlide('slide1')">Replay 🔄</button>
+                    <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
+                </div>
+            </div>
+
         </div>
-        <p class="sub-title">Choose your answer:</p>
-        <div class="button-group">
-          <button class="retro-btn" onclick="startSurprise('slide3')">YES! 😍</button>
-          <button class="retro-btn" onclick="startSurprise('slide3')">ALWAYS YES 💯</button>
-        </div>
-      </div>
-
-      <div class="slide" id="slide3">
-        <h1 class="curved-title">Three Surprises for My Whole Heart 🎁</h1>
-        
-        <div class="gift-grid">
-          <div class="gift-box bounce" style="animation-delay: 0s;" onclick="openGift('slide4')">
-            <span class="gift-emoji">🎁</span>
-            <span class="gift-tag">Gift 1</span>
-          </div>
-          <div class="gift-box bounce" style="animation-delay: 0.2s;" onclick="openGift('slide5')">
-            <span class="gift-emoji">🏆</span>
-            <span class="gift-tag">Gift 2</span>
-          </div>
-          <div class="gift-box bounce" style="animation-delay: 0.4s;" onclick="openGift('slide6')">
-            <span class="gift-emoji">📸</span>
-            <span class="gift-tag">Gift 3</span>
-          </div>
-        </div>
-
-        <p class="sub-title" style="font-size: 15px;">👇 CLICK ON A GIFT TO UNWRAP 👇</p>
-      </div>
-
-      <div class="slide" id="slide4">
-        <h2 class="curved-title" style="font-size: 20px;">SURPRISE #1 🎉❤️</h2>
-        <div class="romantic-layout">
-          <div>
-            <h3 style="color: var(--primary-red); font-size: 18px; margin-bottom: 4px;">Happy Birthday Love!</h3>
-            <p style="color: #444; font-size: 13px; line-height: 1.35;">
-              To the person who makes every ordinary day feel like magic, holds my hand through everything, and makes my heart smile!
-            </p>
-          </div>
-          <div class="polaroid-frame">
-            <span class="clip-icon">📎</span>
-            <img class="jpeg-photo" src="images/bubu4.jpeg" alt="Bubu 4 Photo" />
-            <p style="font-family: 'Caveat'; text-align: center; margin-top: 4px; font-size: 16px; color: #333;">My Forever Crush ✨</p>
-          </div>
-        </div>
-        <div class="slide-footer-nav">
-          <button class="retro-btn" onclick="openGift('slide5')">Next Gift ➔</button>
-          <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
-        </div>
-      </div>
-
-      <div class="slide" id="slide5">
-        <div class="certificate-box">
-          <h2 class="award-heading">🥇 BEST PARTNER AWARD 🥇</h2>
-          <p style="font-size: 11px; color: #777; text-transform: uppercase; letter-spacing: 1px;">This certified award is presented to:</p>
-          <div class="award-recipient">My Love</div>
-          <p class="award-body">
-            For giving the warmest hugs, handling all my mood swings with patience, making me laugh endlessly, and loving me completely!
-          </p>
-        </div>
-        <div class="slide-footer-nav">
-          <button class="retro-btn" onclick="openGift('slide6')">Gift 3: Memories ➔</button>
-          <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
-        </div>
-      </div>
-
-      <div class="slide" id="slide6">
-        <h2 class="curved-title" style="font-size: 20px; letter-spacing: 1px;">✨ OUR PRECIOUS MOMENTS ✨</h2>
-        
-        <div class="garland">
-          <div class="garland-photo" style="transform: rotate(-3deg);">
-            <span class="pin">📌</span>
-            <img class="jpeg-photo" src="images/bubu5.jpeg" alt="Memory 1" />
-          </div>
-          <div class="garland-photo" style="transform: rotate(3deg);">
-            <span class="pin">📌</span>
-            <img class="jpeg-photo" src="images/bubu6.jpeg" alt="Memory 2" />
-          </div>
-          <div class="garland-photo" style="transform: rotate(-2deg);">
-            <span class="pin">📌</span>
-            <img class="jpeg-photo" src="images/bubu7.jpeg" alt="Memory 3" />
-          </div>
-        </div>
-
-        <div class="slide-footer-nav">
-          <button class="retro-btn" onclick="nextSlide('slide7')">What You Are To Me 😂 ➔</button>
-          <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
-        </div>
-      </div>
-
-      <div class="slide" id="slide7">
-        <h2 class="curved-title" style="font-size: 20px;">MY LOVE, TO ME YOU ARE... 👇</h2>
-
-        <div class="anatomy-diagram">
-          <span class="label-bubble pos-1">🧠 My 24/7 Guide</span>
-          <span class="label-bubble pos-2">🚗 Favorite Ride Partner</span>
-          <span class="label-bubble pos-3">🍟 Late Night Food Partner</span>
-          <span class="label-bubble pos-4">🛡️ My Safest Comfort Zone</span>
-          <span class="label-bubble pos-5">🛋️ Comfiest Pillow</span>
-          <span class="label-bubble pos-6">❤️ My Soulmate Forever</span>
-
-          <img class="bubu-gif wiggle" src="images/bubu8.gif" alt="Bubu 8" style="max-height: 110px;" />
-        </div>
-
-        <div class="slide-footer-nav">
-          <button class="retro-btn" onclick="nextSlide('slide8')">A Letter For You 💌</button>
-          <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
-        </div>
-      </div>
-
-      <div class="slide" id="slide8">
-        <h2 class="curved-title" style="font-size: 20px;">To My One & Only 💖</h2>
-        
-        <p style="font-size: 13px; color: #444; line-height: 1.4; margin: 6px 8px; background: #fff8f8; padding: 10px; border-radius: 12px; border: 1px solid #ffd6d6;">
-          Thank you for making my life so sweet, peaceful, and endlessly happy. 
-          No matter where life takes us, my favorite place will always be right next to you. 
-          Happy Birthday, my love! May all your biggest dreams come true today and always! 🎂✨
-        </p>
-
-        <div style="display: flex; gap: 12px; align-items: center; justify-content: center;">
-          <span style="font-size: 28px;" class="bounce">💐</span>
-          <img class="bubu-gif wiggle" src="images/bubu9.gif" alt="Bubu 9" style="max-height: 75px;" />
-          <span style="font-size: 28px;" class="bounce">🎂</span>
-        </div>
-
-        <div class="slide-footer-nav">
-          <button class="retro-btn" onclick="nextSlide('slide1')">Replay 🔄</button>
-          <button class="retro-btn nav-btn-alt" onclick="nextSlide('slide3')">🏠 Gifts Menu</button>
-        </div>
-      </div>
-
     </div>
-  </div>
 
-  <script>
-    function nextSlide(slideId) {
-      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(slideId);
-      if (target) {
-        target.classList.add('active');
-      }
-    }
-
-    function startSurprise(slideId) {
-      nextSlide(slideId);
-      triggerConfetti();
-    }
-
-    function openGift(slideId) {
-      nextSlide(slideId);
-      triggerConfetti();
-    }
-
-    function triggerConfetti() {
-      const canvas = document.getElementById('confettiCanvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = canvas.parentElement.clientWidth;
-      canvas.height = canvas.parentElement.clientHeight;
-
-      const particles = [];
-      const colors = ['#c92a2a', '#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#da77f2'];
-
-      for (let i = 0; i < 40; i++) {
-        particles.push({
-          x: canvas.width / 2,
-          y: canvas.height / 2,
-          vx: (Math.random() - 0.5) * 10,
-          vy: (Math.random() - 0.7) * 10,
-          size: Math.random() * 6 + 3,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rotation: Math.random() * 360,
-          rotSpeed: Math.random() * 8 - 4
-        });
-      }
-
-      let frame = 0;
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        particles.forEach(p => {
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.25;
-          p.rotation += p.rotSpeed;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rotation * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
-          ctx.restore();
-        });
-
-        frame++;
-        if (frame < 55) {
-          requestAnimationFrame(animate);
-        } else {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+    <script>
+        function nextSlide(slideId) {
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(slideId);
+            if (target) {
+                target.classList.add('active');
+            }
         }
-      }
-      animate();
-    }
-  </script>
+
+        function startSurprise(slideId) {
+            nextSlide(slideId);
+            triggerConfetti();
+        }
+
+        function openGift(slideId) {
+            nextSlide(slideId);
+            triggerConfetti();
+        }
+
+        // Dynamic Confetti Animation
+        function triggerConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+
+            const particles = [];
+            const colors = ['#c92a2a', '#ff6b6b', '#ffd43b', '#69db7c', '#4dabf7', '#da77f2'];
+
+            for (let i = 0; i < 40; i++) {
+                particles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height / 2,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 0.7) * 10,
+                    size: Math.random() * 6 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotSpeed: Math.random() * 8 - 4
+                });
+            }
+
+            let frame = 0;
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.25;
+                    p.rotation += p.rotSpeed;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate((p.rotation * Math.PI) / 180);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+                });
+
+                frame++;
+                if (frame < 55) {
+                    requestAnimationFrame(animate);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+            animate();
+        }
+    </script>
 </body>
+
 </html>
