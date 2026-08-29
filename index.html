@@ -59,7 +59,7 @@
       width: 100%;
       height: 100%;
       min-height: 450px;
-      background-color: #ffffff !important;
+      background: #ffffff !important;
       border: 3px solid var(--primary-red);
       border-radius: 18px;
       padding: 20px 16px;
@@ -82,15 +82,12 @@
       justify-content: space-between;
       align-items: center;
       opacity: 0;
-      transform: scale(0.96);
-      transition: all 0.25s ease-in-out;
-      background-color: #ffffff;
+      background: transparent;
     }
 
     .slide.active {
       display: flex;
       opacity: 1;
-      transform: scale(1);
     }
 
     /* Typography */
@@ -163,7 +160,18 @@
       box-shadow: 0 2px 0 var(--dark-red);
     }
 
-    /* GIF Blending for Transparent Look */
+    /* ========================================================
+       PERFECT BLEND FOR iOS / SAFARI / IPHONE 16 PRO
+       ======================================================== */
+    .gif-wrapper {
+      display: inline-block;
+      position: relative;
+      background: #ffffff;
+      mix-blend-mode: multiply;
+      -webkit-mix-blend-mode: multiply;
+      isolation: auto;
+    }
+
     .bubu-gif {
       max-height: 140px;
       max-width: 160px;
@@ -171,16 +179,20 @@
       user-select: none;
       display: block;
       margin: 0 auto;
+      background: transparent;
       
-      -webkit-transform: translateZ(0);
-      transform: translateZ(0);
+      /* Force iOS Safari hardware compositing */
+      -webkit-transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0);
       mix-blend-mode: multiply;
       -webkit-mix-blend-mode: multiply;
-      filter: brightness(1.05) contrast(1.15);
-      -webkit-filter: brightness(1.05) contrast(1.15);
+      
+      /* Eliminates greyish off-white shades */
+      filter: contrast(1.2) brightness(1.05);
+      -webkit-filter: contrast(1.2) brightness(1.05);
     }
 
-    /* Animations */
+    /* Animations applied only on outer wrapper to prevent Safari glitch */
     .wiggle {
       animation: wiggle 0.7s infinite alternate ease-in-out;
     }
@@ -194,8 +206,8 @@
     }
 
     @keyframes wiggle {
-      0% { transform: rotate(-8deg) scale(0.98); }
-      100% { transform: rotate(8deg) scale(1.04); }
+      0% { transform: rotate(-8deg); }
+      100% { transform: rotate(8deg); }
     }
 
     @keyframes bounce {
@@ -204,9 +216,9 @@
     }
 
     @keyframes rage {
-      0% { transform: translate(3px, 1px) rotate(0deg); }
-      50% { transform: translate(-3px, -2px) rotate(-4deg); }
-      100% { transform: translate(2px, 3px) rotate(4deg); }
+      0% { transform: translate(3px, 1px); }
+      50% { transform: translate(-3px, -2px); }
+      100% { transform: translate(2px, 3px); }
     }
 
     /* Gift Hub Grid */
@@ -406,7 +418,7 @@
       z-index: 5;
     }
 
-    /* Mobile View Responsive Breakpoints */
+    /* Mobile Responsive Fixes */
     @media (max-width: 520px) {
       .card-outer-wrapper {
         padding: 10px;
@@ -456,7 +468,7 @@
 
       <div class="slide active" id="slide1">
         <h1 class="curved-title">Hey My Love,<br>I made something for you 💌</h1>
-        <div class="wiggle">
+        <div class="gif-wrapper wiggle">
           <img class="bubu-gif" src="images/bubu1.gif" alt="Bubu 1" />
         </div>
         <p class="sub-title">Do you wanna see your birthday surprise?</p>
@@ -468,7 +480,7 @@
 
       <div class="slide" id="slideReject">
         <h1 class="curved-title" style="color: #990000;">HOW DARE YOU, MY LOVE!? 😡🔥</h1>
-        <div class="tantrum-shake">
+        <div class="gif-wrapper tantrum-shake">
           <img class="bubu-gif" src="images/bubu2.gif" alt="Bubu 2" />
         </div>
         <p class="sub-title">Saying 'NO' to your favorite girl is strictly forbidden!</p>
@@ -479,7 +491,7 @@
 
       <div class="slide" id="slide2">
         <h1 class="curved-title">Are you really excited, My Love? 👀</h1>
-        <div class="bounce">
+        <div class="gif-wrapper bounce">
           <img class="bubu-gif" src="images/bubu3.gif" alt="Bubu 3" />
         </div>
         <p class="sub-title">Choose your answer:</p>
@@ -581,7 +593,9 @@
           <span class="label-bubble pos-5">🛋️ Comfiest Pillow</span>
           <span class="label-bubble pos-6">❤️ My Soulmate Forever</span>
 
-          <img class="bubu-gif wiggle" src="images/bubu8.gif" alt="Bubu 8" style="max-height: 110px;" />
+          <div class="gif-wrapper wiggle">
+            <img class="bubu-gif" src="images/bubu8.gif" alt="Bubu 8" style="max-height: 110px;" />
+          </div>
         </div>
 
         <div class="slide-footer-nav">
@@ -601,7 +615,9 @@
 
         <div style="display: flex; gap: 12px; align-items: center; justify-content: center;">
           <span style="font-size: 28px;" class="bounce">💐</span>
-          <img class="bubu-gif wiggle" src="images/bubu9.gif" alt="Bubu 9" style="max-height: 75px;" />
+          <div class="gif-wrapper wiggle">
+            <img class="bubu-gif" src="images/bubu9.gif" alt="Bubu 9" style="max-height: 75px;" />
+          </div>
           <span style="font-size: 28px;" class="bounce">🎂</span>
         </div>
 
